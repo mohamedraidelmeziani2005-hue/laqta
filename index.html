@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تطبيق لقطة (Laqta) — تحميل الفيديوهات والصوتيات بأعلى جودة مجاناً</title>
+  <meta name="description" content="تطبيق لقطة — فيديوهاتك المفضلة على بُعد خطوة. حمّل الفيديوهات والصوتيات والصور المصغرة والترجمات بأعلى جودة تصل إلى 4K مجاناً وبدون إعلانات للأندرويد والكمبيوتر." />
+  <meta name="theme-color" content="#090e1a" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="تطبيق لقطة (Laqta) — تحميل الفيديوهات بأعلى جودة 4K" />
+  <meta property="og:description" content="حمّل الفيديوهات والصوتيات والصور المصغرة والترجمات مجاناً وبدون إعلانات على الأندرويد والكمبيوتر." />
+  <meta property="og:image" content="https://up6.cc/2026/11/17956496442811.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect fill='%23152137' height='120' rx='34' width='120' x='4' y='4'/%3E%3Ccircle cx='64' cy='64' fill='%2320bdb2' r='39'/%3E%3Cpath d='M55 45.5c-2.4-1.4-5.4.3-5.4 3.1v30.8c0 2.8 3 4.5 5.4 3.1l25.8-15.4a3.6 3.6 0 0 0 0-6.2L55 45.5Z' fill='%23f7fffe'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #090e1a;
+      --surface: #11192b;
+      --raised: #18233c;
+      --card-hover: #1c2944;
+      --text: #f4f7ff;
+      --muted: #9aaac4;
+      --line: #243350;
+      --accent: #20bdb2;
+      --accent-2: #159c97;
+      --accent-glow: rgba(32, 189, 178, 0.22);
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-glow: rgba(22, 163, 74, 0.22);
+      --font: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --raised: #eaf0f8;
+        --card-hover: #f0f5fc;
+        --text: #142234;
+        --muted: #5d6f87;
+        --line: #d6e1ee;
+        --accent: #109c96;
+        --accent-2: #0c7e79;
+        --accent-glow: rgba(16, 156, 150, 0.16);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      direction: rtl;
+    }
+    a { color: inherit; text-decoration: none; transition: all .25s ease; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 14, 26, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (prefers-color-scheme: light) {
+      .site-header { background: rgba(255, 255, 255, 0.9); }
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .site-logo { width: 42px; height: 42px; flex-shrink: 0; }
+    .site-name {
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--text) 35%, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+    .nav a {
+      padding: 7px 15px;
+      border-radius: 50px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .nav a:hover, .nav a.active { background: var(--accent); color: #fff; }
+    .header-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .header-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 64px 0 56px;
+      background:
+        radial-gradient(circle at 18% 25%, var(--accent-glow), transparent 52%),
+        radial-gradient(circle at 82% 75%, rgba(22, 163, 74, 0.12), transparent 50%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-title {
+      font-size: clamp(34px, 4.6vw, 52px);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+    .hero-title span { color: var(--accent); }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .avail-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* Store-Style Dual Buttons in Hero */
+    .hero-store-btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(200px, 240px));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: .25s ease;
+    }
+    .store-btn:hover {
+      border-color: var(--accent);
+      background: var(--raised);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .store-btn.primary-store {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 10px 26px var(--accent-glow);
+    }
+    .store-btn.primary-store:hover {
+      filter: brightness(1.07);
+    }
+    .store-btn-text { display: flex; flex-direction: column; text-align: right; }
+    .store-sub { font-size: 11px; opacity: 0.85; font-weight: 600; }
+    .store-main { font-size: 15px; font-weight: 900; line-height: 1.25; }
+    .store-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .hero-wide-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 492px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .hero-wide-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--raised);
+    }
+
+    /* Phone Mockup with Floating Badges */
+    .hero-preview { display: flex; justify-content: center; }
+    .phone-stage {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      display: flex;
+      justify-content: center;
+    }
+    .phone-mockup {
+      width: 100%;
+      max-width: 285px;
+      background: #060911;
+      padding: 11px;
+      border-radius: 38px;
+      border: 2px solid var(--line);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+    .phone-mockup img { width: 100%; border-radius: 28px; }
+
+    .float-badge {
+      position: absolute;
+      z-index: 3;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      animation: floatY 3.6s ease-in-out infinite;
+    }
+    .fb-1 { top: 38px; right: -14px; border-color: var(--accent); color: var(--accent); animation-delay: 0s; }
+    .fb-2 { top: 150px; left: -16px; border-color: #3b82f6; color: #3b82f6; animation-delay: 1.1s; }
+    .fb-3 { bottom: 52px; right: -12px; border-color: #22c55e; color: #22c55e; animation-delay: 2.2s; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Section Headers */
+    .section-pad { padding: 68px 0; border-top: 1px solid var(--line); }
+    .sec-head { text-align: center; max-width: 650px; margin: 0 auto 42px; }
+    .sec-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .sec-title { font-size: clamp(25px, 3.4vw, 36px); font-weight: 900; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); font-size: 15px; }
+
+    /* How to Install Cards */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 26px;
+    }
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: .3s ease;
+    }
+    .install-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .install-card.android-card {
+      background: linear-gradient(180deg, rgba(22, 163, 74, 0.14) 0%, var(--surface) 45%);
+      border-color: rgba(22, 163, 74, 0.38);
+    }
+    .install-card.android-card:hover { border-color: #22c55e; }
+
+    .install-card-top {
+      padding: 26px 26px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .install-info-wrap { display: flex; align-items: center; gap: 14px; }
+    .install-app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .android-card .install-app-icon {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .install-title { font-size: 19px; font-weight: 900; }
+    .install-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .os-pill {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      padding: 5px 11px;
+      border-radius: 50px;
+      background: var(--raised);
+      color: var(--accent);
+      border: 1px solid var(--line);
+    }
+    .android-card .os-pill {
+      background: rgba(22, 163, 74, 0.2);
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .install-card-body { padding: 22px 26px 26px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .steps-list { list-style: none; display: flex; flex-direction: column; gap: 13px; margin-bottom: 24px; }
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .step-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+    .android-card .step-bullet { background: #22c55e; }
+
+    .install-action-stack { display: flex; flex-direction: column; gap: 10px; }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+    .dl-btn-teal {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+    .dl-btn-teal:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .dl-btn-apkpure {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      box-shadow: 0 8px 22px var(--green-glow);
+    }
+    .dl-btn-apkpure:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .dl-btn-sub { font-size: 11.5px; opacity: 0.9; font-weight: 600; display: block; }
+
+    /* Features Grid (8 Cards - 4x2 Layout) */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      transition: .3s ease;
+    }
+    .feat-card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--card-hover); }
+    .feat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(32, 189, 178, 0.3);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 16px;
+    }
+    .feat-card h4 { font-size: 16.5px; font-weight: 900; margin-bottom: 8px; }
+    .feat-card p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+    /* Interactive Screenshots Gallery + Filter Tabs */
+    .gallery-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .g-tab {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+    .g-tab:hover { border-color: var(--accent); color: var(--text); }
+    .g-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: .3s ease;
+      position: relative;
+    }
+    .shot-card.hidden { display: none; }
+    .shot-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .shot-img-wrap {
+      position: relative;
+      background: #070b14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .shot-card[data-cat="mobile"] .shot-img-wrap {
+      aspect-ratio: 4 / 5;
+      padding: 14px;
+    }
+    .shot-card[data-cat="mobile"] .shot-img-wrap img {
+      height: 100%;
+      width: auto;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .shot-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(9, 14, 26, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .shot-cap {
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shot-zoom-hint { font-size: 12px; color: var(--accent); font-weight: 700; }
+
+    /* Modal (Lightbox & Privacy) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 8, 15, 0.92);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .lightbox-inner {
+      max-width: 960px;
+      max-height: 90vh;
+      position: relative;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-height: 80vh;
+      width: auto;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .lightbox-caption {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .modal-close {
+      position: absolute;
+      top: -16px;
+      left: -16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .policy-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      max-width: 640px;
+      width: 100%;
+      padding: 30px;
+      position: relative;
+      text-align: right;
+    }
+    .policy-box h3 { font-size: 22px; font-weight: 900; margin-bottom: 12px; color: var(--accent); }
+    .policy-box p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; line-height: 1.75; }
+
+    /* FAQ Accordion */
+    .faq-wrap { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 24px;
+      transition: .25s ease;
+    }
+    .faq-box:hover { border-color: var(--accent); }
+    .faq-box summary {
+      font-weight: 800;
+      font-size: 15.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .faq-box summary::-webkit-details-marker { display: none; }
+    .faq-box summary::after {
+      content: '⌄';
+      color: var(--muted);
+      font-size: 20px;
+      font-weight: 900;
+      transition: transform .25s ease;
+    }
+    .faq-box[open] summary::after {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .faq-box p {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* Pre-Footer CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--surface), var(--raised));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 44px 28px;
+      text-align: center;
+      margin: 20px 0 48px;
+    }
+    .cta-banner h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 900; margin-bottom: 10px; }
+    .cta-banner p { color: var(--muted); font-size: 15px; max-width: 540px; margin: 0 auto 26px; }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+    /* Multi-Column Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 44px 0 28px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+    .footer-about p { margin-top: 12px; max-width: 340px; line-height: 1.65; }
+    .footer-col h5 { color: var(--text); font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a:hover, .footer-col button:hover { color: var(--accent); }
+    .link-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Back to Top Button */
+    .back-top {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+    .back-top:hover { transform: translateY(-3px); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-store-btns { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; }
+      .hero-wide-btn { max-width: 340px; margin-left: auto; margin-right: auto; }
+      .hero-preview { order: -1; }
+      .phone-mockup { max-width: 255px; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-about p { margin-left: auto; margin-right: auto; }
+    }
+    @media (max-width: 560px) {
+      .header-cta { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .float-badge { width: 40px; height: 40px; font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر العلوي الثابت -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#hero">
+        <svg class="site-logo" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="aqua" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#42e2d4" />
+              <stop offset="1" stop-color="#159c97" />
+            </linearGradient>
+          </defs>
+          <rect fill="#152137" height="120" rx="34" width="120" x="4" y="4" />
+          <circle cx="64" cy="64" fill="url(#aqua)" r="39" />
+          <path d="M55 45.5c-2.4-1.4-5.4.3-5.4 3.1v30.8c0 2.8 3 4.5 5.4 3.1l25.8-15.4a3.6 3.6 0 0 0 0-6.2L55 45.5Z" fill="#f7fffe" />
+          <path d="M96 23v13m-6.5-6.5h13" fill="none" stroke="#8bf2e8" stroke-linecap="round" stroke-width="4" />
+          <circle cx="29" cy="92" fill="#8bf2e8" r="3" />
+        </svg>
+        <span class="site-name">لقطة</span>
+      </a>
+
+      <nav aria-label="القائمة الرئيسية">
+        <ul class="nav">
+          <li><a class="active" href="#hero">الرئيسية</a></li>
+          <li><a href="#install">كيفية التثبيت</a></li>
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#screenshots">معاينة التطبيق</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+        </ul>
+      </nav>
+
+      <a class="header-cta" href="#install">تحميل مجاني</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الرئيسي (Hero) -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">تطبيق <span>لقطة</span></h1>
+            <p class="hero-desc">تطبيق لقطة — فيديوهاتك المفضلة على بُعد خطوة. حمّل الفيديوهات والصوتيات والصور المصغرة والترجمات بأعلى جودة تصل إلى 4K مجاناً وبدون إعلانات مزعجة.</p>
+
+            <div class="avail-label">
+              <span class="pulse-dot"></span>
+              <span>متوفر الآن مجاناً • الإصدار 1.0.7</span>
+            </div>
+
+            <!-- أزرار المتاجر والمنصات المزدوجة -->
+            <div class="hero-store-btns">
+              <a class="store-btn primary-store" href="https://data.winudf.com/APK/Y29tLm1vcmFpZGVsbS5sYXF0YV8xMDAwN184OGJiMWMwOA?_p=Y29tLm1vcmFpZGVsbS5sYXF0YQ%3D%3D&download_id=1789101629669947&filename=%D9%84%D9%82%D8%B7%D8%A9_1.0.7_APKPure.apk&full_size=53814550&is_hot=false&k=8ea8303d12d711dff30a45de72ca41dc6b0dbb92&package_name=com.moraidelm.laqta&source=web&token=1795889298-960da711d1-0-de1fce53c3f24e10225892b7f00653a0" rel="nofollow noopener" target="_blank">
+                <div class="store-btn-text">
+                  <span class="store-sub">تحميل للأندرويد عبر</span>
+                  <span class="store-main">APKPure</span>
+                </div>
+                <div class="store-icon">📱</div>
+              </a>
+
+              <a class="store-btn" href="https://release-assets.githubusercontent.com/github-production-release-asset/1442224715/68671e0c-f96d-4c79-a345-e20443104f36?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-28T19%3A05%3A56Z&rscd=attachment%3B+filename%3DLaqtaSetup-1.0.7.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-28T18%3A04%3A58Z&ske=2026-11-28T19%3A05%3A56Z&sks=b&skv=2018-11-09&sig=oPqTxADKZ7ynNaVHO2Zm2x1kFfCyxmuNlWITHX5Q3As%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTg5MzIyMiwibmJmIjoxNzk1ODg5NjIyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1-LBqyXJscLLDUx85uH8CtBT0bO8Q__x25IqpyCTcs4&response-content-disposition=attachment%3B%20filename%3DLaqtaSetup-1.0.7.exe&response-content-type=application%2Foctet-stream" rel="nofollow noopener" target="_blank">
+                <div class="store-btn-text">
+                  <span class="store-sub">تحميل مباشر لنظام</span>
+                  <span class="store-main">Windows PC</span>
+                </div>
+                <div class="store-icon">💻</div>
+              </a>
+            </div>
+
+            <a class="hero-wide-btn" href="#screenshots">
+              <span>🖼️ استكشف واجهة التطبيق على الهاتف والكمبيوتر</span>
+            </a>
+          </div>
+
+          <!-- شاشة الهاتف مع الأيقونات العائمة حول الإطار -->
+          <div class="hero-preview">
+            <div class="phone-stage">
+              <div class="float-badge fb-1" title="جودة 4K فائقة">🎬</div>
+              <div class="float-badge fb-2" title="تحميل صوت بجودة عالية">🎵</div>
+              <div class="float-badge fb-3" title="بدون إعلانات">⚡</div>
+              <div class="phone-mockup">
+                <img alt="معاينة تطبيق لقطة على الهاتف" src="https://up6.cc/2026/11/179564971535233.png" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم كيفية التثبيت والتحميل -->
+    <section class="section-pad" id="install">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">التحميل والتشغيل</span>
+          <h2 class="sec-title">كيفية تثبيت تطبيق لقطة</h2>
+          <p class="sec-sub">اتبع هذه الخطوات البسيطة لتشغيل التطبيق والاستمتاع بالتحميل السريع</p>
+        </div>
+
+        <div class="install-grid">
+          <!-- بطاقة الأندرويد -->
+          <div class="install-card android-card">
+            <div class="install-card-top">
+              <div class="install-info-wrap">
+                <div class="install-app-icon">📱</div>
+                <div>
+                  <div class="install-title">تحميل تطبيق لقطة للأندرويد</div>
+                  <div class="install-subtitle">حمّل الفيديوهات والصوتيات مجاناً (v1.0.7)</div>
+                </div>
+              </div>
+              <span class="os-pill">ANDROID</span>
+            </div>
+
+            <div class="install-card-body">
+              <ul class="steps-list">
+                <li><span class="step-bullet"></span><span>اضغط على زر التحميل من <strong>APKPure</strong> بالأسفل لتنزيل ملف التطبيق.</span></li>
+                <li><span class="step-bullet"></span><span>فعّل خيار <strong>"التثبيت من مصادر غير معروفة"</strong> من إعدادات هاتفك.</span></li>
+                <li><span class="step-bullet"></span><span>افتح الملف وثبّت التطبيق، وستُحفظ تنزيلاتك في مجلد <code>Download/Laqta</code>.</span></li>
+              </ul>
+
+              <div class="install-action-stack">
+                <a class="dl-btn dl-btn-apkpure" href="https://data.winudf.com/APK/Y29tLm1vcmFpZGVsbS5sYXF0YV8xMDAwN184OGJiMWMwOA?_p=Y29tLm1vcmFpZGVsbS5sYXF0YQ%3D%3D&download_id=1789101629669947&filename=%D9%84%D9%82%D8%B7%D8%A9_1.0.7_APKPure.apk&full_size=53814550&is_hot=false&k=8ea8303d12d711dff30a45de72ca41dc6b0dbb92&package_name=com.moraidelm.laqta&source=web&token=1795889298-960da711d1-0-de1fce53c3f24e10225892b7f00653a0" rel="nofollow noopener" target="_blank">
+                  <span>⬇️</span>
+                  <div>
+                    <span>تحميل من APKPure</span>
+                    <span class="dl-btn-sub">تنزيل آمن ومباشر بصيغة APK (53.8 MB)</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة الكمبيوتر -->
+          <div class="install-card">
+            <div class="install-card-top">
+              <div class="install-info-wrap">
+                <div class="install-app-icon">💻</div>
+                <div>
+                  <div class="install-title">تحميل تطبيق لقطة للكمبيوتر</div>
+                  <div class="install-subtitle">ثبّت التطبيق على نظام ويندوز (v1.0.7)</div>
+                </div>
+              </div>
+              <span class="os-pill">WINDOWS</span>
+            </div>
+
+            <div class="install-card-body">
+              <ul class="steps-list">
+                <li><span class="step-bullet"></span><span>حمّل ملف التثبيت المباشر الخاص بنظام ويندوز من الزر بالأسفل.</span></li>
+                <li><span class="step-bullet"></span><span>افتح الملف واضغط على <strong>Next</strong> ثم <strong>Next</strong> وبعدها <strong>Install</strong> لإتمام التثبيت.</span></li>
+                <li><span class="step-bullet"></span><span>افتح التطبيق، الصق رابط الفيديو أو قائمة التشغيل، واختر الجودة المناسبة.</span></li>
+              </ul>
+
+              <div class="install-action-stack">
+                <a class="dl-btn dl-btn-teal" href="https://release-assets.githubusercontent.com/github-production-release-asset/1442224715/68671e0c-f96d-4c79-a345-e20443104f36?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-28T19%3A05%3A56Z&rscd=attachment%3B+filename%3DLaqtaSetup-1.0.7.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-28T18%3A04%3A58Z&ske=2026-11-28T19%3A05%3A56Z&sks=b&skv=2018-11-09&sig=oPqTxADKZ7ynNaVHO2Zm2x1kFfCyxmuNlWITHX5Q3As%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTg5MzIyMiwibmJmIjoxNzk1ODg5NjIyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1-LBqyXJscLLDUx85uH8CtBT0bO8Q__x25IqpyCTcs4&response-content-disposition=attachment%3B%20filename%3DLaqtaSetup-1.0.7.exe&response-content-type=application%2Foctet-stream" rel="nofollow noopener" target="_blank">
+                  <span>⬇️</span>
+                  <div>
+                    <span>تحميل مباشر للكمبيوتر</span>
+                    <span class="dl-btn-sub">حزمة التثبيت لنظام Windows (EXE)</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم المميزات (8 بطاقات بتصميم 4×2) -->
+    <section class="section-pad" id="features">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">لماذا لقطة؟</span>
+          <h2 class="sec-title">مميزات التطبيق</h2>
+          <p class="sec-sub">كل ما تحتاجه لتحميل وحفظ محتواك المفضل في مكان واحد</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-card">
+            <div class="feat-icon">🚫</div>
+            <h4>بدون إعلانات مزعجة</h4>
+            <p>استمتع بتجربة استخدام نظيفة وسريعة خالية تماماً من الإعلانات والنوافذ المنبثقة.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🎬</div>
+            <h4>جودات تصل إلى 4K</h4>
+            <p>جدول تفصيلي يعرض جميع الدقات والصيغ المتاحة (360p حتى 1080p و 4K) مع حجم كل ملف.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">⚡</div>
+            <h4>تحليل فوري للروابط</h4>
+            <p>مدعوم بمحرك yt-dlp القوي لتحليل الفيديوهات وقوائم التشغيل واستخراج الروابط في ثوانٍ.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🎵</div>
+            <h4>تحميل صوت فقط</h4>
+            <p>إمكانية استخراج الصوت من أي فيديو وحفظه مباشرة بجودة عالية بضغطة زر واحدة.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">📝</div>
+            <h4>حفظ الترجمة والوصف</h4>
+            <p>خيارات مدمجة لتنزيل ملف الترجمة، الصورة المصغرة (JPG/PNG)، ووصف الفيديو الكامل.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🌍</div>
+            <h4>يدعم 8 لغات</h4>
+            <p>واجهة متكاملة بالعربية، الإنجليزية، الفرنسية، الإسبانية، البرتغالية، الروسية، الصينية، واليابانية.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🌓</div>
+            <h4>وضع داكن وفاتح</h4>
+            <p>تصميم عصري يدعم التبديل بين الوضع الليلي المريح للعين والوضع النهاري على جميع الأجهزة.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🔄</div>
+            <h4>تحديثات مستمرة</h4>
+            <p>تطوير مستمر ودعم لأحدث التغييرات في منصات الفيديو لضمان عمل التحميل دائماً بكفاءة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم معاينة واجهة التطبيق التفاعلي -->
+    <section class="section-pad" id="screenshots">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">جولة بصرية</span>
+          <h2 class="sec-title">معاينة واجهة التطبيق</h2>
+          <p class="sec-sub">اضغط على أي صورة لتكبيرها واستكشاف واجهة لقطة على الكمبيوتر والهاتف</p>
+        </div>
+
+        <div class="gallery-tabs">
+          <button class="g-tab active" data-filter="all" type="button">الكل (6)</button>
+          <button class="g-tab" data-filter="desktop" type="button">💻 واجهة الكمبيوتر</button>
+          <button class="g-tab" data-filter="mobile" type="button">📱 واجهة الهاتف</button>
+        </div>
+
+        <div class="gallery-grid" id="laqtaGallery">
+          <div class="shot-card" data-cat="desktop">
+            <div class="shot-img-wrap">
+              <span class="shot-badge">Windows • داكن</span>
+              <img alt="لقطة للكمبيوتر - الوضع الداكن" loading="lazy" src="https://up6.cc/2026/11/17956496442811.png" />
+            </div>
+            <div class="shot-cap">
+              <span>الواجهة الرئيسية — الوضع الداكن</span>
+              <span class="shot-zoom-hint">تكبير 🔍</span>
+            </div>
+          </div>
+
+          <div class="shot-card" data-cat="desktop">
+            <div class="shot-img-wrap">
+              <span class="shot-badge">Windows • الجودات</span>
+              <img alt="لقطة للكمبيوتر - جدول الصيغ والجودات" loading="lazy" src="https://up6.cc/2026/11/179564964436033.png" />
+            </div>
+            <div class="shot-cap">
+              <span>تحليل الرابط وعرض جدول الصيغ</span>
+              <span class="shot-zoom-hint">تكبير 🔍</span>
+            </div>
+          </div>
+
+          <div class="shot-card" data-cat="desktop">
+            <div class="shot-img-wrap">
+              <span class="shot-badge">Windows • فاتح</span>
+              <img alt="لقطة للكمبيوتر - الوضع الفاتح" loading="lazy" src="https://up6.cc/2026/11/179564964433342.png" />
+            </div>
+            <div class="shot-cap">
+              <span>الواجهة الرئيسية — الوضع الفاتح</span>
+              <span class="shot-zoom-hint">تكبير 🔍</span>
+            </div>
+          </div>
+
+          <div class="shot-card" data-cat="mobile">
+            <div class="shot-img-wrap">
+              <span class="shot-badge">Android • داكن</span>
+              <img alt="لقطة للهاتف - الوضع الداكن" loading="lazy" src="https://up6.cc/2026/11/179564971535233.png" />
+            </div>
+            <div class="shot-cap">
+              <span>شاشة الهاتف — الوضع الداكن</span>
+              <span class="shot-zoom-hint">تكبير 🔍</span>
+            </div>
+          </div>
+
+          <div class="shot-card" data-cat="mobile">
+            <div class="shot-img-wrap">
+              <span class="shot-badge">Android • الجودات</span>
+              <img alt="لقطة للهاتف - تحليل الفيديو واختيار الجودة" loading="lazy" src="https://up6.cc/2026/11/179564971524551.png" />
+            </div>
+            <div class="shot-cap">
+              <span>معاينة الفيديو واختيار الجودة</span>
+              <span class="shot-zoom-hint">تكبير 🔍</span>
+            </div>
+          </div>
+
+          <div class="shot-card" data-cat="mobile">
+            <div class="shot-img-wrap">
+              <span class="shot-badge">Android • فاتح</span>
+              <img alt="لقطة للهاتف - الوضع الفاتح" loading="lazy" src="https://up6.cc/2026/11/179564971531992.png" />
+            </div>
+            <div class="shot-cap">
+              <span>شاشة الهاتف — الوضع الفاتح</span>
+              <span class="shot-zoom-hint">تكبير 🔍</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="section-pad" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">مركز المساعدة</span>
+          <h2 class="sec-title">أسئلة عن التطبيق</h2>
+          <p class="sec-sub">إجابات واضحة لأكثر الأسئلة تداولاً حول التحميل والتثبيت</p>
+        </div>
+
+        <div class="faq-wrap">
+          <details class="faq-box" open>
+            <summary>هل التطبيق مجاني؟</summary>
+            <p>نعم، تطبيق لقطة مجاني بالكامل على كلٍ من الأندرويد والكمبيوتر ولا يتطلب أي اشتراك أو رسوم.</p>
+          </details>
+          <details class="faq-box">
+            <summary>أحاول تثبيت التطبيق على الأندرويد ولكن لا يثبت؟</summary>
+            <p>يجب تفعيل خيار <strong>"التثبيت من مصادر غير معروفة"</strong>: انتقل إلى <em>الإعدادات &gt; التطبيقات &gt; الوصول الخاص للتطبيقات &gt; تثبيت تطبيقات غير معروفة</em>، ثم اختر المتصفح أو مدير الملفات وفعّل السماح.</p>
+          </details>
+          <details class="faq-box">
+            <summary>كيف أقوم بتثبيت التطبيق على الكمبيوتر (Windows)؟</summary>
+            <p>بعد تحميل ملف التثبيت المباشر، افتحه واضغط على <strong>Next</strong> ثم <strong>Next</strong> وبعدها <strong>Install</strong> وسيتم تثبيت التطبيق فوراً على جهازك.</p>
+          </details>
+          <details class="faq-box">
+            <summary>أين يتم حفظ الفيديوهات والملفات بعد التحميل؟</summary>
+            <p>على الأندرويد تُحفظ الملفات تلقائياً في مجلد <strong>Download/Laqta</strong>، وعلى الكمبيوتر في مجلد <strong>Videos</strong> (مع إمكانية تغيير المجلد من داخل التطبيق).</p>
+          </details>
+          <details class="faq-box">
+            <summary>كيف أقوم بتحديث التطبيق؟</summary>
+            <p>يمكنك التحقق من التحديثات من زر "التحديثات" داخل التطبيق أو زيارة هذه الصفحة لتحميل أحدث إصدار (معرف الحزمة: <code>com.moraidelm.laqta</code>).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- بانر دعوة للتحميل قبل الفوتر -->
+    <div class="container">
+      <div class="cta-banner">
+        <h2>حمّل تطبيق لقطة الآن مجاناً وبدون إعلانات</h2>
+        <p>احفظ فيديوهاتك وصوتياتك المفضلة بأعلى جودة على هاتفك أو كمبيوترك بضغطة زر واحدة.</p>
+        <div class="cta-actions">
+          <a class="dl-btn dl-btn-apkpure" href="https://data.winudf.com/APK/Y29tLm1vcmFpZGVsbS5sYXF0YV8xMDAwN184OGJiMWMwOA?_p=Y29tLm1vcmFpZGVsbS5sYXF0YQ%3D%3D&download_id=1789101629669947&filename=%D9%84%D9%82%D8%B7%D8%A9_1.0.7_APKPure.apk&full_size=53814550&is_hot=false&k=8ea8303d12d711dff30a45de72ca41dc6b0dbb92&package_name=com.moraidelm.laqta&source=web&token=1795889298-960da711d1-0-de1fce53c3f24e10225892b7f00653a0" rel="nofollow noopener" target="_blank">
+            <span>📱 تحميل للأندرويد (APKPure)</span>
+          </a>
+          <a class="dl-btn dl-btn-teal" href="https://release-assets.githubusercontent.com/github-production-release-asset/1442224715/68671e0c-f96d-4c79-a345-e20443104f36?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-28T19%3A05%3A56Z&rscd=attachment%3B+filename%3DLaqtaSetup-1.0.7.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-28T18%3A04%3A58Z&ske=2026-11-28T19%3A05%3A56Z&sks=b&skv=2018-11-09&sig=oPqTxADKZ7ynNaVHO2Zm2x1kFfCyxmuNlWITHX5Q3As%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTg5MzIyMiwibmJmIjoxNzk1ODg5NjIyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1-LBqyXJscLLDUx85uH8CtBT0bO8Q__x25IqpyCTcs4&response-content-disposition=attachment%3B%20filename%3DLaqtaSetup-1.0.7.exe&response-content-type=application%2Foctet-stream" rel="nofollow noopener" target="_blank">
+            <span>💻 تحميل مباشر للكمبيوتر</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- التذييل الاحترافي -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="brand">
+            <svg class="site-logo" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+              <rect fill="#152137" height="120" rx="34" width="120" x="4" y="4" />
+              <circle cx="64" cy="64" fill="#20bdb2" r="39" />
+              <path d="M55 45.5c-2.4-1.4-5.4.3-5.4 3.1v30.8c0 2.8 3 4.5 5.4 3.1l25.8-15.4a3.6 3.6 0 0 0 0-6.2L55 45.5Z" fill="#f7fffe" />
+            </svg>
+            <span class="site-name">لقطة</span>
+          </div>
+          <p>أفضل أداة مجانية لتحميل الفيديوهات والصوتيات والترجمات بأعلى جودة على الكمبيوتر والأندرويد بواجهة عربية سهلة وبدون إعلانات.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>روابط سريعة</h5>
+          <ul>
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#install">كيفية التثبيت</a></li>
+            <li><a href="#features">مميزات التطبيق</a></li>
+            <li><a href="#screenshots">معاينة التطبيق</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>روابط التحميل</h5>
+          <ul>
+            <li><a href="https://data.winudf.com/APK/Y29tLm1vcmFpZGVsbS5sYXF0YV8xMDAwN184OGJiMWMwOA?_p=Y29tLm1vcmFpZGVsbS5sYXF0YQ%3D%3D&download_id=1789101629669947&filename=%D9%84%D9%82%D8%B7%D8%A9_1.0.7_APKPure.apk&full_size=53814550&is_hot=false&k=8ea8303d12d711dff30a45de72ca41dc6b0dbb92&package_name=com.moraidelm.laqta&source=web&token=1795889298-960da711d1-0-de1fce53c3f24e10225892b7f00653a0" rel="nofollow noopener" target="_blank">تحميل للأندرويد (APKPure)</a></li>
+            <li><a href="https://release-assets.githubusercontent.com/github-production-release-asset/1442224715/68671e0c-f96d-4c79-a345-e20443104f36?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-28T19%3A05%3A56Z&rscd=attachment%3B+filename%3DLaqtaSetup-1.0.7.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-28T18%3A04%3A58Z&ske=2026-11-28T19%3A05%3A56Z&sks=b&skv=2018-11-09&sig=oPqTxADKZ7ynNaVHO2Zm2x1kFfCyxmuNlWITHX5Q3As%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTg5MzIyMiwibmJmIjoxNzk1ODg5NjIyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1-LBqyXJscLLDUx85uH8CtBT0bO8Q__x25IqpyCTcs4&response-content-disposition=attachment%3B%20filename%3DLaqtaSetup-1.0.7.exe&response-content-type=application%2Foctet-stream" rel="nofollow noopener" target="_blank">تحميل للكمبيوتر (Windows)</a></li>
+            <li><button class="link-btn" id="openPrivacyBtn" type="button">سياسة الخصوصية</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 تطبيق لقطة (Laqta) — جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة تكبير الصور (Lightbox) -->
+  <div class="modal-overlay" id="lightboxModal">
+    <div class="lightbox-inner">
+      <button aria-label="إغلاق" class="modal-close" id="lightboxClose" type="button">×</button>
+      <img alt="معاينة مكبرة" id="lightboxImg" src="" />
+      <div class="lightbox-caption" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <!-- نافذة سياسة الخصوصية المدمجة -->
+  <div class="modal-overlay" id="privacyModal">
+    <div class="policy-box">
+      <button aria-label="إغلاق" class="modal-close" id="privacyClose" type="button">×</button>
+      <h3>سياسة الخصوصية — تطبيق لقطة</h3>
+      <p>يحترم تطبيق <strong>لقطة (Laqta)</strong> خصوصيتك بالكامل. يعمل التطبيق محلياً على جهازك لتحليل الروابط وتحميل الملفات مباشرة دون جمع أو تخزين أي بيانات شخصية أو سجل تحميلات على خوادم خارجية.</p>
+      <p>التطبيق مجاني وخالٍ تماماً من الإعلانات أو أدوات التتبع، ويُرجى استخدامه بما يتوافق مع حقوق الملكية الفكرية وشروط المنصات المختلفة.</p>
+    </div>
+  </div>
+
+  <!-- زر العودة للأعلى -->
+  <a aria-label="العودة للأعلى" class="back-top" href="#hero" id="backTop">↑</a>
+
+  <script>
+    (function () {
+      // 1. تصفية صور المعاينة (الكل / الكمبيوتر / الهاتف)
+      const tabs = document.querySelectorAll('.g-tab');
+      const cards = document.querySelectorAll('.shot-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          const filter = tab.getAttribute('data-filter');
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-cat') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 2. تكبير الصور عند الضغط (Lightbox)
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const modalCap = document.getElementById('lightboxCap');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const img = card.querySelector('img');
+          const cap = card.querySelector('.shot-cap span');
+          if (img && modal) {
+            modalImg.src = img.src;
+            modalCap.textContent = cap ? cap.textContent : '';
+            modal.classList.add('open');
+          }
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          modal.classList.remove('open');
+        });
+      }
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+      }
+
+      // 3. نافذة سياسة الخصوصية
+      const privacyModal = document.getElementById('privacyModal');
+      const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+      const privacyClose = document.getElementById('privacyClose');
+
+      if (openPrivacyBtn && privacyModal) {
+        openPrivacyBtn.addEventListener('click', function () {
+          privacyModal.classList.add('open');
+        });
+      }
+      if (privacyClose && privacyModal) {
+        privacyClose.addEventListener('click', function () {
+          privacyModal.classList.remove('open');
+        });
+        privacyModal.addEventListener('click', function (e) {
+          if (e.target === privacyModal) privacyModal.classList.remove('open');
+        });
+      }
+
+      // 4. إغلاق النوافذ المنبثقة بزر Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (modal) modal.classList.remove('open');
+          if (privacyModal) privacyModal.classList.remove('open');
+        }
+      });
+
+      // 5. تفعيل الرابط النشط في القائمة العلوية + زر الصعود للأعلى
+      const navLinks = document.querySelectorAll('.nav a');
+      const backTop = document.getElementById('backTop');
+
+      window.addEventListener('scroll', function () {
+        const scrollPos = window.scrollY || document.documentElement.scrollTop;
+        if (backTop) {
+          if (scrollPos > 450) backTop.classList.add('show');
+          else backTop.classList.remove('show');
+        }
+        navLinks.forEach(function (link) {
+          const targetId = link.getAttribute('href');
+          if (targetId && targetId.startsWith('#')) {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              const top = targetEl.offsetTop - 130;
+              const bottom = top + targetEl.offsetHeight;
+              if (scrollPos >= top && scrollPos < bottom) {
+                navLinks.forEach(function (l) { l.classList.remove('active'); });
+                link.classList.add('active');
+              }
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
